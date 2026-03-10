@@ -4,19 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>microDOS(2) - 5 Reasons to Try</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --teal: #2D6B6B;
-            --teal-dark: #1d4a4a;
-            --teal-light: #4a9090;
-            --sage: #6B8E7A;
-            --cream: #F8F6F3;
-            --cream-light: #FAFAF8;
-            --gold: #C9A962;
-            --dark: #1a2e2e;
-            --mid: #3d5a5a;
-            --white: #FFFFFF;
+            /* User specified colors */
+            --neon-green: #44f80c;
+            --neon-purple: #9a02d0;
+            --neon-pink: #ff66c4;
+            
+            /* Supporting colors */
+            --bg-dark: #0a0510;
+            --bg-card: #12081a;
+            --bg-card-hover: #1a0d24;
+            --text-white: #ffffff;
+            --text-gray: #c4b5c4;
+            --text-muted: #8a7a8a;
+            --border: #2a1a3a;
         }
 
         * {
@@ -27,7 +30,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #e8e5e0;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0d0218 50%, var(--bg-dark) 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -35,20 +38,23 @@
             padding: 20px;
         }
 
-        /* Poster Container - Standard Poster Size Ratio */
+        /* Poster Container */
         .poster {
             width: 100%;
-            max-width: 600px;
-            background: linear-gradient(180deg, var(--cream-light) 0%, var(--cream) 100%);
+            max-width: 550px;
+            background: var(--bg-dark);
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 25px 80px rgba(0,0,0,0.15), 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 
+                0 0 0 2px var(--neon-purple),
+                0 0 40px rgba(154, 2, 208, 0.4),
+                0 25px 80px rgba(0,0,0,0.7);
         }
 
         /* Header Section */
         .poster-header {
-            background: linear-gradient(145deg, var(--teal), var(--teal-dark));
-            padding: 35px 30px;
+            background: linear-gradient(135deg, var(--neon-purple) 0%, #6a01a0 100%);
+            padding: 35px 30px 25px;
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -61,7 +67,7 @@
             right: -30%;
             width: 300px;
             height: 300px;
-            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(68, 248, 12, 0.3) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -72,25 +78,30 @@
             left: -20%;
             width: 250px;
             height: 250px;
-            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 102, 196, 0.3) 0%, transparent 70%);
             border-radius: 50%;
         }
 
         .brand-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.6rem;
             font-weight: 700;
-            color: var(--white);
-            letter-spacing: 1px;
+            color: var(--text-white);
+            letter-spacing: -1px;
             position: relative;
             z-index: 1;
+            text-shadow: 0 0 20px rgba(68, 248, 12, 0.5);
+        }
+
+        .brand-name span {
+            color: var(--neon-green);
         }
 
         .brand-tagline {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.7);
-            margin-top: 5px;
-            letter-spacing: 3px;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 8px;
+            letter-spacing: 4px;
             text-transform: uppercase;
             position: relative;
             z-index: 1;
@@ -100,107 +111,147 @@
         .title-section {
             padding: 30px;
             text-align: center;
-            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid var(--border);
         }
 
         .main-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.9rem;
-            color: var(--dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.7rem;
+            color: var(--text-white);
             margin-bottom: 8px;
+            font-weight: 600;
         }
 
         .main-title span {
-            color: var(--teal);
+            color: var(--neon-pink);
+            text-shadow: 0 0 15px rgba(255, 102, 196, 0.5);
         }
 
         .subtitle {
-            font-size: 0.95rem;
-            color: var(--mid);
+            font-size: 0.9rem;
+            color: var(--text-gray);
             font-weight: 400;
         }
 
         .divider {
-            width: 60px;
+            width: 80px;
             height: 3px;
-            background: linear-gradient(90deg, var(--teal), var(--sage));
-            margin: 15px auto 0;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-pink), var(--neon-purple));
+            margin: 20px auto 0;
             border-radius: 2px;
+            box-shadow: 0 0 15px rgba(68, 248, 12, 0.5);
         }
 
         /* Reasons Section */
         .reasons-container {
-            padding: 20px 25px 30px;
+            padding: 25px;
+            background: var(--bg-dark);
         }
 
         .reason-card {
             display: flex;
             align-items: flex-start;
-            gap: 18px;
-            padding: 18px 20px;
+            gap: 15px;
+            padding: 18px 18px;
             margin-bottom: 14px;
-            background: var(--white);
+            background: var(--bg-card);
             border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-            border-left: 4px solid var(--teal);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--neon-green), var(--neon-pink));
         }
 
         .reason-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(154, 2, 208, 0.3);
             transform: translateX(5px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
         }
 
         .reason-number {
-            min-width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--teal), var(--teal-light));
-            color: var(--white);
-            border-radius: 50%;
+            min-width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--neon-green), #2ad000);
+            color: var(--bg-dark);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: 800;
             flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(68, 248, 12, 0.4);
         }
 
         .reason-content h3 {
-            font-size: 1.05rem;
-            color: var(--dark);
-            margin-bottom: 5px;
-            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            color: var(--text-white);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .reason-content h3 span {
+            color: var(--neon-pink);
         }
 
         .reason-content p {
-            font-size: 0.85rem;
-            color: var(--mid);
+            font-size: 0.82rem;
+            color: var(--text-gray);
             line-height: 1.5;
         }
 
         /* Product Highlight */
         .product-section {
-            background: linear-gradient(145deg, var(--teal)08, var(--sage)08);
-            padding: 25px 30px;
+            background: linear-gradient(135deg, var(--neon-purple)20 0%, var(--neon-pink)10 100%);
+            padding: 28px 30px;
             text-align: center;
-            border-top: 1px solid rgba(0,0,0,0.05);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(68, 248, 12, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
         }
 
         .product-visual {
             display: inline-flex;
             align-items: center;
             gap: 20px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .pill-icon {
-            width: 80px;
-            height: 32px;
-            background: linear-gradient(145deg, var(--teal), var(--teal-light));
-            border-radius: 16px;
+            width: 75px;
+            height: 30px;
+            background: linear-gradient(145deg, var(--neon-green), #3ae000);
+            border-radius: 15px;
             position: relative;
-            box-shadow: 0 4px 15px rgba(45, 107, 107, 0.3);
+            box-shadow: 0 0 25px rgba(68, 248, 12, 0.5);
         }
 
         .pill-icon::after {
@@ -210,7 +261,7 @@
             top: 15%;
             bottom: 15%;
             width: 2px;
-            background: rgba(255,255,255,0.4);
+            background: rgba(10, 5, 16, 0.4);
             transform: translateX(-50%);
         }
 
@@ -219,14 +270,19 @@
         }
 
         .product-dose {
-            font-size: 1.4rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
             font-weight: 700;
-            color: var(--teal);
+            color: var(--neon-green);
+            text-shadow: 0 0 15px rgba(68, 248, 12, 0.5);
         }
 
         .product-detail {
-            font-size: 0.75rem;
-            color: var(--mid);
+            font-size: 0.7rem;
+            color: var(--neon-pink);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
         }
 
         .product-features {
@@ -234,103 +290,122 @@
             justify-content: center;
             gap: 25px;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
         }
 
         .feature-item {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.8rem;
-            color: var(--mid);
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-white);
+            font-weight: 500;
         }
 
         .feature-item::before {
-            content: '✓';
-            color: var(--teal);
-            font-weight: 700;
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
         }
 
         /* CTA Section */
         .cta-section {
-            padding: 25px 30px;
+            padding: 30px;
             text-align: center;
-            background: var(--white);
+            background: var(--bg-dark);
         }
 
         .cta-text {
             font-size: 1rem;
-            color: var(--dark);
-            margin-bottom: 12px;
+            color: var(--text-white);
+            margin-bottom: 18px;
             font-weight: 500;
         }
 
         .cta-button {
             display: inline-block;
-            background: linear-gradient(145deg, var(--teal), var(--teal-dark));
-            color: var(--white);
-            padding: 14px 35px;
+            background: linear-gradient(145deg, var(--neon-pink), #e055a8);
+            color: var(--text-white);
+            padding: 16px 40px;
             border-radius: 50px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.95rem;
             text-decoration: none;
-            box-shadow: 0 6px 20px rgba(45, 107, 107, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 30px rgba(255, 102, 196, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(45, 107, 107, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(255, 102, 196, 0.6);
         }
 
-        /* Footer */
-        .poster-footer {
-            background: var(--dark);
-            padding: 18px 25px;
-            text-align: center;
-        }
-
-        .footer-text {
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.5);
-            line-height: 1.5;
-        }
-
-        .footer-brand {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            color: rgba(255,255,255,0.8);
-            margin-bottom: 8px;
-        }
-
-        /* QR Code Placeholder */
+        /* QR Section */
         .qr-section {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px dashed rgba(0,0,0,0.1);
+            gap: 18px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px dashed var(--border);
         }
 
         .qr-placeholder {
             width: 70px;
             height: 70px;
-            background: var(--white);
-            border: 2px solid var(--teal);
-            border-radius: 8px;
+            background: var(--bg-card);
+            border: 2px solid var(--neon-purple);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.6rem;
-            color: var(--mid);
+            color: var(--text-muted);
             text-align: center;
+            box-shadow: 0 0 15px rgba(154, 2, 208, 0.3);
         }
 
         .qr-text {
             font-size: 0.75rem;
-            color: var(--mid);
+            color: var(--text-gray);
             text-align: left;
+            line-height: 1.5;
+        }
+
+        .qr-text strong {
+            color: var(--neon-green);
+        }
+
+        /* Footer */
+        .poster-footer {
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+            padding: 22px 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-white);
+            margin-bottom: 10px;
+        }
+
+        .footer-brand span {
+            color: var(--neon-green);
+        }
+
+        .footer-text {
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            line-height: 1.5;
         }
 
         /* Print Styles */
@@ -349,15 +424,15 @@
         /* Responsive */
         @media (max-width: 500px) {
             .poster {
-                border-radius: 16px;
+                border-radius: 20px;
             }
             
             .brand-name {
-                font-size: 2.2rem;
+                font-size: 2.1rem;
             }
             
             .main-title {
-                font-size: 1.5rem;
+                font-size: 1.4rem;
             }
             
             .reason-card {
@@ -365,11 +440,11 @@
             }
             
             .reason-content h3 {
-                font-size: 0.95rem;
+                font-size: 0.92rem;
             }
             
             .reason-content p {
-                font-size: 0.8rem;
+                font-size: 0.77rem;
             }
         }
     </style>
@@ -379,7 +454,7 @@
     <div class="poster">
         <!-- Header -->
         <div class="poster-header">
-            <div class="brand-name">microDOS(2)</div>
+            <div class="brand-name">micro<span>DOS(2)</span></div>
             <div class="brand-tagline">Precision Psychedelics</div>
         </div>
 
@@ -396,7 +471,7 @@
             <div class="reason-card">
                 <div class="reason-number">1</div>
                 <div class="reason-content">
-                    <h3>Rapid Onset — Feel It in ~10 Minutes</h3>
+                    <h3>Rapid Onset — <span>Feel It in ~10 Minutes</span></h3>
                     <p>No waiting around. Experience predictable, manageable effects that begin quickly and fit seamlessly into your day.</p>
                 </div>
             </div>
@@ -405,7 +480,7 @@
             <div class="reason-card">
                 <div class="reason-number">2</div>
                 <div class="reason-content">
-                    <h3>No Nausea — Just Pure Comfort</h3>
+                    <h3>No Nausea — <span>Just Pure Comfort</span></h3>
                     <p>Our clean formula eliminates the stomach discomfort common with traditional options. Smooth from start to finish.</p>
                 </div>
             </div>
@@ -414,7 +489,7 @@
             <div class="reason-card">
                 <div class="reason-number">3</div>
                 <div class="reason-content">
-                    <h3>Precision Dosed — Consistent Every Time</h3>
+                    <h3>Precision Dosed — <span>Consistent Every Time</span></h3>
                     <p>Each pill contains exactly 2mg of Metocin. No guessing, no variability — just reliable results you can count on.</p>
                 </div>
             </div>
@@ -423,7 +498,7 @@
             <div class="reason-card">
                 <div class="reason-number">4</div>
                 <div class="reason-content">
-                    <h3>Enhanced Focus & Mental Clarity</h3>
+                    <h3>Enhanced Focus & <span>Mental Clarity</span></h3>
                     <p>Users report improved concentration, creativity, and a greater sense of presence. Perfect for work, study, or creative pursuits.</p>
                 </div>
             </div>
@@ -432,7 +507,7 @@
             <div class="reason-card">
                 <div class="reason-number">5</div>
                 <div class="reason-content">
-                    <h3>Legal & Discreet — Ships to All 50 States</h3>
+                    <h3>Legal & Discreet — <span>Ships to All 50 States</span></h3>
                     <p>Not federally scheduled. Fast, discreet shipping with plain packaging. Your privacy is always protected.</p>
                 </div>
             </div>
@@ -461,13 +536,13 @@
             
             <div class="qr-section">
                 <div class="qr-placeholder">QR<br>CODE</div>
-                <div class="qr-text">Scan to learn more<br>about microDOS(2)</div>
+                <div class="qr-text"><strong>Scan to learn more</strong><br>about microDOS(2)</div>
             </div>
         </div>
 
         <!-- Footer -->
         <div class="poster-footer">
-            <div class="footer-brand">microDOS(2)</div>
+            <div class="footer-brand">micro<span>DOS(2)</span></div>
             <p class="footer-text">For adults only. Use responsibly. This product is not intended to diagnose, treat, cure, or prevent any disease. Not evaluated by the FDA.</p>
         </div>
     </div>
